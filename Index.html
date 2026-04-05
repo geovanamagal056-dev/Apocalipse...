@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apocalipse - Cigarettes After Sex</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f5f5f5;
+      text-align: center;
+      overflow-x: hidden;
+      background: radial-gradient(circle at bottom, #1a0033, #000010 80%);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    header {
+      padding: 25px;
+      font-size: 28px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #6a00ff, #00c3ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: glow 3s infinite alternate;
+    }
+
+    section {
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 15px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .textinho {
+      line-height: 1.8;
+      margin-top: 15px;
+      background: linear-gradient(90deg, #b388ff, #80d8ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: fadeIn 2s ease;
+    }
+
+    .quote {
+      font-style: italic;
+      margin: 15px 0;
+      color: #aaa;
+    }
+
+    iframe {
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #6a00ff; }
+      to { text-shadow: 0 0 20px #00c3ff; }
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+  ✨ Apocalipse ✨
+</header>
+
+<section>
+  <p class="textinho">
+    Eu gosto dessa música porque, de um jeito simples, ela sempre me lembra você.
+    Não é nada exagerado… é só aquela sensação leve de pensar em alguém que faz bem.
+  </p>
+
+  <p class="textinho">
+    Cada vez que eu escuto, é como se tudo ficasse mais calmo,
+    e você viesse naturalmente na minha mente.
+  </p>
+
+  <img src="https://i.pinimg.com/564x/8a/7c/2e/8a7c2e3f43d7a7bb4a55d63f3e4c0b4c.jpg">
+
+  <p class="quote">"You've been locked in here forever..."</p>
+  <p class="quote">"And you just can't say goodbye..."</p>
+  <p class="quote">"Your lips, my lips... apocalypse..."</p>
+
+  <iframe width="300" height="170" src="https://www.youtube.com/embed/sElE_BfQ67s" allowfullscreen></iframe>
+
+  <img src="https://i.pinimg.com/564x/3d/91/57/3d9157c63d9c24c4c3b80a2e4c6caa5b.jpg">
+
+  <p class="textinho">
+    Eu acho bonito como algo tão simples consegue carregar um sentimento tão grande.
+  </p>
+
+  <p class="textinho">
+    E eu só queria te dizer, de um jeito tranquilo…
+    que eu amo você.
+  </p>
+
+  <p class="textinho">
+    Amo a forma como você faz tudo parecer mais leve,
+    como se fosse um universo só nosso.
+  </p>
+
+  <p class="textinho">
+    É como olhar pro céu cheio de estrelas
+    e lembrar que, no meio de tudo isso,
+    você é a parte mais bonita pra mim.
+  </p>
+
+  <p class="textinho">
+    Então, se você estiver lendo isso…
+    eu só quero que saiba que eu te amo.
+  </p>
+
+  <p class="textinho">
+    E sempre que essa música tocar,
+    vai ser como se o universo inteiro me lembrasse de você.
+  </p>
+</section>
+
+<footer>
+  Feito pelo amor da sua vida 💖
+</footer>
+
+<script>
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let stars = [];
+
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 1.5,
+      speed: Math.random() * 0.5
+    });
+  }
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+
+    stars.forEach(star => {
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      star.y += star.speed;
+      if (star.y > canvas.height) {
+        star.y = 0;
+        star.x = Math.random() * canvas.width;
+      }
+    });
+
+    requestAnimationFrame(drawStars);
+  }
+
+  drawStars();
+</script>
+
+</body>
+</html>
